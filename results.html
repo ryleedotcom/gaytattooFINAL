@@ -37,9 +37,11 @@
             <ol id="leaderboard-list" class="score-list"></ol>
         </section>
         <!-- <a href="quiz.html" class="button">Retake quiz</a> -->
+        <script src="api-config.js"></script>
         <script>
             const result = localStorage.getItem("gaytattooResult");
             const playerName = localStorage.getItem("gaytattooName");
+            const apiBaseUrl = (window.QUIZ_API_BASE_URL || "").replace(/\/+$/, "");
             document.getElementById("quiz-result").textContent = result
                 ? (playerName ? playerName + "'s" : "Your") + " gaytattoo score is... " + result
                 : "Take the quiz to see your result.";
@@ -49,10 +51,15 @@
                 const list = document.getElementById("leaderboard-list");
 
                 try {
-                    const response = await fetch("/api/scores");
-                    if (!response.ok) throw new Error("Leaderboard request failed");
+                    const response = await fetch(apiBaseUrl + "/api/scores");
+                    if (!response.ok) {
+                        throw new Error("Leaderboard request failed (" + response.status + ")");
+                    }
 
                     const data = await response.json();
+                    if (!data || !Array.isArray(data.scores)) {
+                        throw new Error("Leaderboard response was invalid");
+                    }
                     list.replaceChildren();
                     if (!data.scores.length) {
                         status.textContent = "No scores yet.";
@@ -82,7 +89,8 @@
                     });
                     status.textContent = "";
                 } catch (error) {
-                    status.textContent = "Leaderboard unavailable. Check the MongoDB connection.";
+                    console.error("Could not load leaderboard:", error);
+                    status.textContent = "Leaderboard unavailable. Check api-config.js, the server, and MongoDB connection.";
                 }
             }
 

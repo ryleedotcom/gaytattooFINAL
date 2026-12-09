@@ -1,10 +1,43 @@
 require('dotenv').config();
 
+const path = require('path');
 const express = require('express');
 const { MongoClient } = require('mongodb');
 const app = express();
 
 app.use(express.json({ limit: '10kb' }));
+
+const allowedOrigins = new Set(
+    (process.env.ALLOWED_ORIGINS || 'https://ryleedotcom.github.io')
+        .split(',')
+        .map(function (origin) { return origin.trim(); })
+        .filter(Boolean)
+);
+
+app.use(function (request, response, next) {
+    if (!request.path.startsWith('/api/')) return next();
+
+    const origin = request.get('Origin');
+    if (!origin) {
+        return request.method === 'OPTIONS' ? response.sendStatus(204) : next();
+    }
+
+    const sameHostOrigin = origin === `http://${request.get('host')}` ||
+        origin === `https://${request.get('host')}`;
+    if (!sameHostOrigin && !allowedOrigins.has(origin)) {
+        return response.status(403).json({ error: 'Origin not allowed.' });
+    }
+
+    response.set('Access-Control-Allow-Origin', origin);
+    response.vary('Origin');
+    if (request.method === 'OPTIONS') {
+        response.set('Access-Control-Allow-Methods', 'GET, PUT, OPTIONS');
+        response.set('Access-Control-Allow-Headers', 'Content-Type');
+        return response.sendStatus(204);
+    }
+
+    next();
+});
 
 let mongoClient;
 let scoresCollectionPromise;
@@ -35,14 +68,10 @@ async function getScoresCollection() {
     return scoresCollectionPromise;
 }
 
-const validScoreValues = new Set(['67', '420', '69', '222']);
+const validScoreValues = new Set(['67', '420', '69', '222', '11', '50', '88']);
 
 function isValidScore(score) {
-    if (typeof score !== 'string') return false;
-    const values = score.split(' and ');
-    return values.length > 0 &&
-        values.every(function (value) { return validScoreValues.has(value); }) &&
-        new Set(values).size === values.length;
+    return typeof score === 'string' && validScoreValues.has(score);
 }
 
 function hasOneAnswerPerQuestion(answers) {
@@ -103,7 +132,31 @@ app.put('/api/scores/:attemptId', async function (request, response) {
     }
 });
 
-app.use('/quiz', express.static('buzzfeed-quiz'));
+const publicFiles = {
+    '/': 'index.html',
+    '/index.html': 'index.html',
+    '/camera.html': 'camera.html',
+    '/quiz.html': 'quiz.html',
+    '/results.html': 'results.html',
+    '/script.js': 'script.js',
+    '/results-camera.js': 'results-camera.js',
+    '/sketch.js': 'sketch.js',
+    '/style.css': 'style.css',
+    '/api-config.js': 'api-config.js',
+    '/music.mp3': 'music.mp3',
+    '/dudes.png': 'dudes.png',
+    '/tattoos.png': 'tattoos.png'
+};
+
+Object.entries(publicFiles).forEach(function ([route, file]) {
+    const quizRoute = route === '/' ? ['/quiz', '/quiz/'] : `/quiz${route}`;
+    app.get([route, quizRoute].flat(), function (request, response) {
+        response.sendFile(path.join(__dirname, file));
+    });
+});
+
+app.use('/assetts', express.static(path.join(__dirname, 'assetts')));
+app.use('/quiz/assetts', express.static(path.join(__dirname, 'assetts')));
 
 let rides = {
     "data" : [
@@ -126,9 +179,6 @@ let rides = {
 //app.get('/', (request, response)=> {
     //response.send("boo!");
 //})
-app.use('/', express.static('public'));
-
-
 app.get('/about', (request, response)=> {
     response.send("this page will be your final resting place");
 })
@@ -158,6 +208,7 @@ app.get('/rides/:rides', (req,res) => {
 
 
 
-app.listen(4500, ()=> {
-    console.log("app is listening at localhost:4500")
+const port = Number(process.env.PORT) || 4500;
+app.listen(port, ()=> {
+    console.log(`app is listening on port ${port}`);
 })

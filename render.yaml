@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: gaytattoo-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: https://ryleedotcom.github.io

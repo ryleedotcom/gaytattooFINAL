@@ -25,6 +25,7 @@ const answerPoints = {
 // ---------- 3. QUIZ LOGIC (you shouldn't need to edit below) ----------
 let scores = {};
 let answered = 0;
+const apiBaseUrl = (window.QUIZ_API_BASE_URL || "").replace(/\/+$/, "");
 
 const questions = document.querySelectorAll(".question");
 const resultEl = document.getElementById("result");
@@ -130,7 +131,7 @@ function saveScoreToDatabase(score, playerName, points) {
     return;
   }
 
-  fetch(`/api/scores/${encodeURIComponent(scoreAttemptId)}`, {
+  fetch(`${apiBaseUrl}/api/scores/${encodeURIComponent(scoreAttemptId)}`, {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ name: playerName, score: score, points: points, answers: answers }),
@@ -139,7 +140,7 @@ function saveScoreToDatabase(score, playerName, points) {
     if (!response.ok) throw new Error(`Score save failed (${response.status})`);
     scoreSaveStatus.textContent = "Score saved.";
   }).catch(function (error) {
-    scoreSaveStatus.textContent = "Score could not be saved. Check the server and MongoDB connection.";
+    scoreSaveStatus.textContent = "Score could not be saved. Check api-config.js, the server, and MongoDB connection.";
     console.error("Could not save quiz score to MongoDB:", error);
   });
 }
