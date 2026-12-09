@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>smile :)</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.3/p5.min.js"></script>
+    <script src="https://unpkg.com/ml5@1/dist/ml5.min.js"></script>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font-family: sans-serif;
+        text-align: center;
+        background-color: #81f443;
+      }
+
+      #camera-preview {
+        width: min(640px, 100%);
+        margin: 0 auto;
+        border: 4px solid #81f443;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      #camera-preview canvas {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      #changing-word {
+        display: inline-block;
+        transition: opacity 250ms ease;
+      }
+
+      #changing-word.is-changing {
+        opacity: 0;
+      }
+
+      .button2 {
+        display: inline-block;
+        margin-top: 50px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #changing-word {
+          transition: none;
+        }
+      }
+    </style>
+</head>
+<body>
+    <h1>we're <span id="changing-word">judging</span> you...</h1>
+    <audio src="music.mp3" autoplay loop></audio>
+    <div id="camera-preview"></div>
+    <script>
+      const changingWords = ["judging", "watching", "pondering", "rating"];
+      const changingWord = document.getElementById("changing-word");
+      let wordIndex = 0;
+
+      setInterval(() => {
+        changingWord.classList.add("is-changing");
+        setTimeout(() => {
+          wordIndex = (wordIndex + 1) % changingWords.length;
+          changingWord.textContent = changingWords[wordIndex];
+          changingWord.classList.remove("is-changing");
+        }, 250);
+      }, 1800);
+    </script>
+    <script src="sketch.js"></script>
+    <a href="quiz.html" class="button2">continue...</a>
+</body>
+</html>

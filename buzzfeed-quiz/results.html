@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>you are gay</title>
+        <link rel="stylesheet" href="style.css">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.3/p5.min.js" defer></script>
+        <script src="https://unpkg.com/ml5@1/dist/ml5.min.js" defer></script>
+        <style>
+            @import url("https://fonts.googleapis.com/css2?family=Questrial&display=swap");
+
+            #camera-preview {
+                width: min(640px, 100%);
+                margin: 24px auto;
+                border: 4px solid #81f443;
+                border-radius: 8px;
+                overflow: hidden;
+                background: #1e1e1e;
+            }
+
+            #camera-preview canvas {
+                display: block;
+                width: 100%;
+                height: auto;
+            }
+        </style>
+</head>
+<body class="results-page">
+        <h1>you are gay</h1>
+        <audio src="music.mp3" autoplay loop></audio>
+        <h2 id="quiz-result" aria-live="polite">Loading your result...</h2>
+        <div id="camera-preview"></div>
+        <section class="leaderboard" aria-labelledby="leaderboard-title">
+            <h2 id="leaderboard-title">who else has been here</h2>
+            <p id="leaderboard-status" aria-live="polite">Loading scores...</p>
+            <ol id="leaderboard-list" class="score-list"></ol>
+        </section>
+        <!-- <a href="quiz.html" class="button">Retake quiz</a> -->
+        <script>
+            const result = localStorage.getItem("gaytattooResult");
+            const playerName = localStorage.getItem("gaytattooName");
+            document.getElementById("quiz-result").textContent = result
+                ? (playerName ? playerName + "'s" : "Your") + " gaytattoo score is... " + result
+                : "Take the quiz to see your result.";
+
+            async function loadLeaderboard() {
+                const status = document.getElementById("leaderboard-status");
+                const list = document.getElementById("leaderboard-list");
+
+                try {
+                    const response = await fetch("/api/scores");
+                    if (!response.ok) throw new Error("Leaderboard request failed");
+
+                    const data = await response.json();
+                    list.replaceChildren();
+                    if (!data.scores.length) {
+                        status.textContent = "No scores yet.";
+                        return;
+                    }
+
+                    data.scores.forEach(function (entry, index) {
+                        const row = document.createElement("li");
+                        const rank = document.createElement("span");
+                        const player = document.createElement("div");
+                        const name = document.createElement("strong");
+                        const result = document.createElement("span");
+                        const points = document.createElement("span");
+
+                        rank.className = "score-rank";
+                        rank.textContent = String(index + 1);
+                        player.className = "score-player";
+                        name.textContent = entry.name;
+                        result.className = "score-result";
+                        result.textContent = "Result: " + entry.score;
+                        points.className = "score-points";
+                        points.textContent = entry.points + "/7";
+
+                        player.append(name, result);
+                        row.append(rank, player, points);
+                        list.append(row);
+                    });
+                    status.textContent = "";
+                } catch (error) {
+                    status.textContent = "Leaderboard unavailable. Check the MongoDB connection.";
+                }
+            }
+
+            loadLeaderboard();
+        </script>
+            <script src="results-camera.js" defer></script>
+</body>
+</html>

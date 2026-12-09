@@ -1,0 +1,288 @@
+/* CSS files add styling rules to your content */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Questrial', sans-serif;
+  margin: 2em;
+  background-image: url("assetts/tattoos.png");
+  background-repeat: repeat;
+  background-size: 40%;
+}
+
+.quiz-page {
+  background-color: #0d0c0c;
+  background-image: linear-gradient(rgba(13, 12, 12, 0.75), rgba(13, 12, 12, 0.75)), url("assetts/quizbackground.gif");
+  background-repeat: no-repeat, no-repeat;
+  background-position: center top, center top;
+  background-size: 100% 100%, 100% 100%;
+  background-attachment: scroll;
+}
+
+.results-page {
+  background-color: #242323;
+  background-image: none;
+}
+
+.results-page .leaderboard {
+  width: min(640px, 100%);
+  margin: 28px auto;
+  color: #f5f5f5;
+}
+
+.results-page .leaderboard h2 {
+  margin: 0 0 8px;
+  padding: 8px 0;
+  color: #f5f5f5;
+  background: transparent;
+  border-bottom: 1px solid #666;
+}
+
+.results-page #leaderboard-status {
+  color: #c8c8c8;
+  font-size: 14px;
+}
+
+.score-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.score-list li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 4px;
+  border-bottom: 1px solid #4d4d4d;
+}
+
+.score-rank {
+  color: #c8c8c8;
+  text-align: center;
+}
+
+.score-player {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.score-player strong {
+  overflow-wrap: anywhere;
+}
+
+.score-result {
+  color: #c8c8c8;
+  font-size: 13px;
+}
+
+.score-points {
+  font-size: 15px;
+  font-weight: bold;
+}
+
+h1 {
+  display: flex;
+  color: #95a0aa;
+  justify-content: center;
+  /* background: #ADB5BD; */
+  padding: 20px;
+  /* border-bottom: 4px solid #253237; */
+}
+
+h2 {
+  color: #343A40;
+  margin-top: 2em; 
+  background: #ADB5BD;
+}
+
+.question {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
+
+.quiz-page .player-name {
+  display: grid;
+  gap: 6px;
+  width: min(360px, 100%);
+  margin: 0 auto 18px;
+  color: #fff;
+}
+
+.quiz-page .player-name input {
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid #777;
+  border-radius: 4px;
+  font: inherit;
+}
+
+.quiz-page #score-save-status {
+  min-height: 1em;
+  margin: 0;
+  font-size: 14px;
+}
+
+div.answer-choice:hover {
+  border: 2px solid #CED4DA;
+}
+  
+.answer-choice img {
+  height: 15em;
+}
+
+.question-image {
+  display: block;
+  width: 100%;
+  max-width: 650px;
+  height: clamp(230px, 42vw, 390px);
+  object-fit: contain;
+  object-position: center bottom;
+  margin: 16px auto 0;
+}
+
+.question-image[src$="tattoogayq1.png"] {
+  object-view-box: inset(17% 21% 11% 0);
+}
+
+.question-image[src$="tattoogayq2.png"] {
+  object-view-box: inset(30.5% 24% 39% 29.5%);
+}
+
+.question-image[src$="tattoogayq3.png"] {
+  object-view-box: inset(20.5% 0 23% 0);
+}
+
+.question-image[src$="tattoogayq4.png"] {
+  object-view-box: inset(39% 40% 25.2% 15%);
+}
+
+.question-image[src$="tattoogayq5.png"] {
+  margin-top: 0;
+  object-view-box: inset(36% 1.5% 37.5% 4.5%);
+}
+
+.question-image[src$="tattoogayq6.png"] {
+  object-view-box: inset(16% 0 35% 0);
+}
+
+.question-image[src$="tattoogayq7.png"] {
+  object-view-box: inset(14% 0 25.9% 11%);
+}
+
+.answer-choice button {
+  height: 20em;
+  background: white;
+}
+
+.answer-choice p {
+  display: flex;
+  height: 170px;
+  width: 170px;
+  background: white;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-size: 20px;
+  font-family: 'Questrial';
+}
+
+.quiz-page .answer-choice button {
+  height: auto;
+  padding: 0;
+}
+
+.quiz-page .answer-choice button.is-selected {
+  background-color: #f64ecf8e;
+}
+
+.quiz-page .answer-choice button.is-selected p {
+  background-color: #f64ecf8e;
+}
+
+.quiz-page .answer-choice img {
+  max-width: 100%;
+  height: 12em;
+  object-fit: contain;
+}
+
+.quiz-page .answer-choice p {
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 8px 10px;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.quiz-page .answer-choice .desc {
+  padding: 8px 10px;
+  white-space: nowrap;
+}
+
+#restart {
+  background-color: #5c6b73;
+  border: none;
+  color: white;
+  padding: 15px 32px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+}
+div.desc {
+  padding: 15px;
+  text-align: center;
+  font-family: 'Questrial';
+  font-size: 16px;
+}
+
+/* //landing page styling  */
+
+/* .button {
+  font-family: 'Questrial', sans-serif;
+  font-size: 50px;
+  width: 200px;
+  height: 60px;
+  background-color: #81f443fd;
+  display: block;
+  margin: 110px auto 0;
+} */
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-size: 50px;
+  color: rgb(13, 12, 12);
+  text-decoration: none; /* Removes the default underline */
+  border-radius: 5px;
+  font-family: 'Questrial', sans-serif;
+  background-color: #81f443fd;
+  width: 200px;
+  height: 60px;
+  margin: 110px auto 0;
+}
+
+.button:hover {
+  background-color: #f64ecf8e;
+}
+.landing-title {
+  display: flex;
+  color: #030303;
+  font-size: 72px;
+  justify-content: center;
+  background: #f64ecf8e;
+  width: fit-content;
+  margin: 0 auto 50px;
+  padding: 20px;
+  border-bottom: 0px solid #00070a00;
+}
+.landing-body {
+  margin-top: 270px;
+}
