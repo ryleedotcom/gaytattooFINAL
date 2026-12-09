@@ -150,6 +150,8 @@ div.answer-choice:hover {
 }
 
 .question-image[src$="tattoogayq2.png"] {
+  max-width: 850px;
+  height: clamp(280px, 50vw, 460px);
   object-view-box: inset(30.5% 24% 39% 29.5%);
 }
 
@@ -158,6 +160,8 @@ div.answer-choice:hover {
 }
 
 .question-image[src$="tattoogayq4.png"] {
+  max-width: 850px;
+  height: clamp(280px, 50vw, 460px);
   object-view-box: inset(39% 40% 25.2% 15%);
 }
 
