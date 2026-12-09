@@ -104,13 +104,11 @@ function showResult() {
       best = scores[key];
     }
   }
-  // If there's a tie, show every tied result.
   const winners = Object.keys(scores).filter(function (key) {
     return scores[key] === best;
   });
-  const text = winners.map(function (key) {
-    return results[key];
-  }).join(" and ");
+  const winner = winners[Math.floor(Math.random() * winners.length)];
+  const text = results[winner];
 
   localStorage.setItem("gaytattooResult", text);
   localStorage.setItem("gaytattooName", playerName);
